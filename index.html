@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rechargeCard</title>
+</head>
+
+<body>
+    <div class="d-flex justify-content-center mt-3">
+        <select name="" id="provider">
+            <option value="choose provider">choose provider</option>
+            <option value="mtn">mtn</option>
+            <option value="glo">glo</option>
+            <option value="9mobile">9mobile</option>
+            <option value="airtel">airtel</option>
+        </select>
+    </div>
+
+    <div class="d-flex justify-content-center mt-3">
+        <select name="" id="amount">
+            <option value="choose amount">choose amount</option>
+            <option value="100">100</option>
+            <option value="200">200</option>
+            <option value="500">500</option>
+            <option value="1000">1000</option>
+        </select>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <div>
+            <button class="" onclick="generate()">Generate</button>
+            <h1 class="">
+                PIN: <span class="" id="pin"></span>
+            </h1>
+            <h1 class="">CODE: *311#</h1>
+        </div>
+    </div>
+
+    <div class="">
+        <div>
+            <p class="">
+                Load Airtime
+            </p>
+            <div class="">
+                <input type="text" id="rechargeInput" />
+                <button onclick="loadCard()" class=""> LOAD</button>
+            </div>
+        </div>
+    </div>
+
+    <P class="" id="error_display"></P>
+</body>
+
+</html>
+<script>
+    let inputValue = document.getElementById('input')
+    let networkProvider = document.getElementById('provider')
+    let rechargeInput = document.getElementById("rechargeInput");
+    let networkAmount = document.getElementById('amount')
+    let span = document.getElementById('pin')
+    let display = document.getElementById("error_display")
+    let selectedProvider = "";
+    let selectedAmount = "";
+    let randomPin = "";
+
+
+    networkProvider.addEventListener("change", (ev) => {
+        console.log(ev.target.value);
+        selectedProvider = ev.target.value;
+    });
+
+    networkAmount.addEventListener("change", (ev) => {
+        console.log(ev.target.value);
+        selectedAmount = ev.target.value;
+    });
+
+    function generate(params) {
+        randomPin = "";
+        display.innerHTML = "";
+        if (selectedProvider !== "" && selectedAmount !== "") {
+            if (
+                selectedProvider === "mtn" ||
+                selectedProvider === "airtel" ||
+                selectedProvider === "glo" ||
+                selectedProvider === "9mobile"
+            ) {
+                if (
+                    selectedAmount === "100" ||
+                    selectedAmount === "200" ||
+                    selectedAmount === "500" ||
+                    selectedAmount === "1000"
+                ) {
+                    display.innerHTML = "";
+                    for (let i = 0; i < 10; i++) {
+                        randomPin += Math.floor(Math.random() * 10);
+                    }
+                    document.getElementById("pin").textContent = randomPin;
+                    alert("airtime generated")
+                } else {
+                    display.innerHTML = `Invalid Amount Selected for ${providerSelector.value}`;
+                    alert("Invalid Amount Selected for ${providerSelector.value")
+                }
+            } else {
+                display.innerHTML = "Invalid Provider Selected";
+                alert("Invalid Provider Selected")
+            }
+        } else {
+            display.innerHTML = "Please select a provider and amount";
+            alert("Please select a provider and amount")
+        }
+
+    }
+    function loadCard(params) {
+        display.innerHTML = "";
+        if (rechargeInput.value === `*311*${randomPin}#`) {
+            alert("Airtime Successfully Recharged");
+            selectedProvider = "";
+            selectedAmount = "";
+            randomPin = "";
+            document.getElementById("pin").textContent = "";
+            networkProvider.selectedIndex = 0;
+            networkAmount.selectedIndex = 0;
+            rechargeInput.value = "";
+        } else {
+            display.innerHTML = "Wrong Parameters Provided";
+            alert("Wrong Parameters Provided");
+        }
+    }
+
+
+</script>
